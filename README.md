@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/mahdikarray/workflow-guard/actions/workflows/ci.yml"><img src="https://github.com/mahdikarray/workflow-guard/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/marketplace/actions/workflow-guard"><img src="https://img.shields.io/badge/GitHub%20Marketplace-Action-2088FF?logo=githubactions&logoColor=white" alt="GitHub Marketplace" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="Apache-2.0" /></a>
   <img src="https://img.shields.io/badge/Node-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node >= 20" />
   <img src="https://img.shields.io/badge/Dependencies-0-10b981" alt="Zero Dependencies" />
