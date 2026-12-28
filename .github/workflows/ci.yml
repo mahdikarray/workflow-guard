@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm run check
+      - name: Smoke test SARIF output
+        run: node src/cli.mjs scan fixtures/vulnerable --format sarif --fail-on none --out /tmp/wg.sarif && node -e "const s=JSON.parse(require('fs').readFileSync('/tmp/wg.sarif','utf8')); if(s.version!=='2.1.0'||!s.runs[0].results.length) process.exit(1); console.log('SARIF OK:',s.runs[0].results.length);"

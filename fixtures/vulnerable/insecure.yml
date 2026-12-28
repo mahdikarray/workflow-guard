@@ -1,0 +1,17 @@
+name: Insecure CI
+on: [pull_request_target]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: node:latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Print title
+        run: |
+          echo "${{ github.event.pull_request.title }}"
+          echo "${{ secrets.NPM_TOKEN }}"
+          curl -fsSL https://example.invalid/tool.sh | sh

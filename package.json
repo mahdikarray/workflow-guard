@@ -1,0 +1,27 @@
+{
+  "name": "workflow-guard",
+  "version": "1.0.0",
+  "description": "Zero-dependency GitHub Actions security auditor catching expression injection, pwn-requests, missing permissions, mutable tags, deprecated Node runtimes, and secret leaks (SARIF + SKILL.md + MCP + Action).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Mahdi Karray <mahdii.karray@gmail.com> (https://github.com/mahdikarray)",
+  "homepage": "https://github.com/mahdikarray/workflow-guard",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mahdikarray/workflow-guard.git"
+  },
+  "bin": {
+    "workflow-guard": "./src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/scanner.mjs"
+  },
+  "files": ["src/", "skills/", "action.yml", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "scan:fixtures": "node src/cli.mjs scan fixtures/patched --format text --fail-on medium",
+    "check": "npm test && npm run scan:fixtures"
+  },
+  "engines": { "node": ">=20.0.0" },
+  "keywords": ["github-actions", "ci-cd", "devsecops", "security", "supply-chain", "sarif", "sha-pinning", "agent-skills", "mcp", "github-action", "zero-dependency"]
+}

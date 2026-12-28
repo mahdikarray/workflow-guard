@@ -1,0 +1,57 @@
+name: 'Workflow Guard'
+description: 'Zero-dependency GitHub Actions security auditor for injection, pwn-requests, permissions, SHA pinning, and SARIF.'
+author: 'Mahdi Karray'
+
+branding:
+  icon: 'lock'
+  color: 'purple'
+
+inputs:
+  path:
+    description: 'Workflow file or directory (default: .github/workflows)'
+    required: false
+    default: '.github/workflows'
+  format:
+    description: 'Output format: text, json, or sarif'
+    required: false
+    default: 'text'
+  severity:
+    description: 'Minimum severity to report: medium, high, or critical'
+    required: false
+    default: 'medium'
+  fail-on:
+    description: 'Fail exit code threshold: critical, high, medium, or none'
+    required: false
+    default: 'high'
+  output-file:
+    description: 'Optional output file (e.g. workflow-guard.sarif)'
+    required: false
+    default: ''
+
+outputs:
+  findings-count:
+    description: 'Total findings reported'
+    value: ${{ steps.guard.outputs.findings-count }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run Workflow Guard
+      id: guard
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_SEVERITY: ${{ inputs.severity }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_OUTPUT_FILE: ${{ inputs.output-file }}
+      run: |
+        ARGS=(scan "$INPUT_PATH" --format "$INPUT_FORMAT" --severity "$INPUT_SEVERITY" --fail-on "$INPUT_FAIL_ON")
+        if [[ -n "$INPUT_OUTPUT_FILE" ]]; then ARGS+=(--out "$INPUT_OUTPUT_FILE"); fi
+        set +e
+        node "${GITHUB_ACTION_PATH}/src/cli.mjs" "${ARGS[@]}"
+        STATUS=$?
+        set -e
+        COUNT=$(node -e "console.log(JSON.parse(process.argv[1]).summary.total)" "$(node "${GITHUB_ACTION_PATH}/src/cli.mjs" scan "$INPUT_PATH" --format json --severity "$INPUT_SEVERITY" --fail-on none)")
+        echo "findings-count=$COUNT" >> "$GITHUB_OUTPUT"
+        exit $STATUS
